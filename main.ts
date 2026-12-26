@@ -129,7 +129,13 @@ await runBars({
         .filter((symbol) => state.close(symbol) !== null);
       if (priced.length === 0) return [];
       corePlaced = true;
-      const slice = Math.floor((Number(state.cash) * CORE_FRACTION) / priced.length);
+      const capSlice = Math.floor(
+        (Number(state.equity) * state.hello.caps.max_weight_bps) / 10000,
+      );
+      const slice = Math.min(
+        Math.floor((Number(state.cash) * CORE_FRACTION) / priced.length),
+        capSlice,
+      );
       const minNotional = Number(state.hello.fees.min_notional_quote_units);
       if (slice < minNotional) return [];
       return priced.map((symbol) => ({
